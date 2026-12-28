@@ -1,0 +1,374 @@
+{
+  "versaoCatalogo": "1.1",
+  "observacao": "Catálogo gerado a partir da análise dos instaladores fornecidos. Edite este arquivo para incluir ou remover programas. Padrões de arquivo aceitam curingas (* e ?).",
+  "programas": [
+    {
+      "id": "chrome",
+      "nome": "Google Chrome",
+      "categoria": "Navegadores",
+      "tipo": "instalador",
+      "descricao": "Navegador Google Chrome.",
+      "arquivos": [
+        "ChromeSetup*.exe",
+        "*Chrome*Setup*.exe",
+        "GoogleChrome*.exe"
+      ],
+      "tipoInstalador": "google",
+      "silencioso": true,
+      "argumentos": "/silent /install",
+      "requerInternet": true,
+      "selecionadoPorPadrao": true,
+      "versaoAnalisada": "Google Installer 160.0.8193.0",
+      "observacao": "Instalador online (Google Updater): baixa a versão mais recente do Chrome durante a instalação.",
+      "deteccao": {
+        "registro": [
+          "^Google Chrome$"
+        ],
+        "arquivos": [
+          "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+          "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe",
+          "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "nome": "Microsoft 365 / Office",
+      "categoria": "Escritório",
+      "tipo": "instalador",
+      "descricao": "Pacote Microsoft 365 (Word, Excel, PowerPoint, Outlook...).",
+      "arquivos": [
+        "OfficeSetup*.exe",
+        "*Office*Setup*.exe"
+      ],
+      "tipoInstalador": "office",
+      "silencioso": false,
+      "argumentos": "",
+      "requerInternet": true,
+      "selecionadoPorPadrao": true,
+      "versaoAnalisada": "Bootstrapper 16.0.20625.20232",
+      "observacao": "Instalador online Click-to-Run. Não possui modo silencioso confiável: abre a própria janela de progresso (normalmente sem exigir cliques). Pode levar de 15 a 40 minutos, conforme a internet.",
+      "deteccao": {
+        "chavesRegistro": [
+          {
+            "caminho": "HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun\\Configuration",
+            "valor": "ProductReleaseIds",
+            "valorVersao": "VersionToReport"
+          }
+        ],
+        "registro": [
+          "^Microsoft (365|Office)\\b"
+        ],
+        "arquivos": [
+          "%ProgramFiles%\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+          "%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+        ]
+      }
+    },
+    {
+      "id": "winrar",
+      "nome": "WinRAR",
+      "categoria": "Utilitários",
+      "tipo": "instalador",
+      "descricao": "Compactador de arquivos WinRAR 7.30 (64 bits, português do Brasil).",
+      "arquivos": [
+        "winrar-x64-*.exe",
+        "winrar*.exe",
+        "wrar*.exe"
+      ],
+      "tipoInstalador": "winrar",
+      "silencioso": true,
+      "argumentos": "/S",
+      "requerInternet": false,
+      "selecionadoPorPadrao": true,
+      "versaoAnalisada": "7.30.0 (x64, pt-BR)",
+      "observacao": "Instalação silenciosa com as opções padrão (associações de arquivo e integração ao menu de contexto).",
+      "deteccao": {
+        "registro": [
+          "^WinRAR\\b"
+        ],
+        "arquivos": [
+          "%ProgramFiles%\\WinRAR\\WinRAR.exe",
+          "%ProgramFiles(x86)%\\WinRAR\\WinRAR.exe"
+        ]
+      }
+    },
+    {
+      "id": "lightshot",
+      "nome": "Lightshot",
+      "categoria": "Utilitários",
+      "tipo": "instalador",
+      "descricao": "Ferramenta de captura de tela Lightshot.",
+      "arquivos": [
+        "setup-lightshot*.exe",
+        "*lightshot*.exe"
+      ],
+      "tipoInstalador": "inno",
+      "silencioso": true,
+      "argumentos": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOCANCEL /LOG=\"{LOG}\"",
+      "requerInternet": false,
+      "selecionadoPorPadrao": true,
+      "versaoAnalisada": "5.5.0.7 (Inno Setup 5.5.7)",
+      "observacao": "Instalador Inno Setup. Confira após a instalação se nenhum software de terceiros foi incluído.",
+      "deteccao": {
+        "registro": [
+          "^Lightshot"
+        ],
+        "arquivos": [
+          "%ProgramFiles(x86)%\\Skillbrains\\lightshot\\Lightshot.exe",
+          "%ProgramFiles%\\Skillbrains\\lightshot\\Lightshot.exe"
+        ]
+      }
+    },
+    {
+      "id": "driverbooster",
+      "nome": "Driver Booster 14",
+      "categoria": "Drivers",
+      "tipo": "instalador",
+      "descricao": "Atualizador de drivers IObit Driver Booster.",
+      "arquivos": [
+        "driver_booster_setup*.exe",
+        "*driver*booster*.exe"
+      ],
+      "tipoInstalador": "inno",
+      "silencioso": true,
+      "argumentos": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOCANCEL /LOG=\"{LOG}\"",
+      "requerInternet": false,
+      "selecionadoPorPadrao": true,
+      "versaoAnalisada": "14.1.0.572 (Inno Setup 5.5.7)",
+      "observacao": "Instalador Inno Setup (IObit). Instaladores IObit podem oferecer produtos de terceiros: confira após a instalação.",
+      "deteccao": {
+        "registro": [
+          "^Driver Booster"
+        ],
+        "arquivos": [
+          "%ProgramFiles(x86)%\\IObit\\Driver Booster\\*\\DriverBooster.exe",
+          "%ProgramFiles%\\IObit\\Driver Booster\\*\\DriverBooster.exe"
+        ]
+      }
+    },
+    {
+      "id": "geagro",
+      "nome": "Coletor Geagro 1.5.4 (inventário)",
+      "categoria": "Ferramentas",
+      "tipo": "script",
+      "descricao": "Coleta dados de hardware (marca, modelo, série, CPU, RAM, disco, rede), salva um JSON na Área de Trabalho e envia à central Geagro da rede interna.",
+      "arquivos": [
+        "Coletor-Geagro*.cmd",
+        "Coletor*Geagro*.cmd",
+        "Coletor*Geagro*.bat"
+      ],
+      "tipoInstalador": "script",
+      "silencioso": false,
+      "argumentos": "",
+      "manterJanelaAberta": false,
+      "requerInternet": false,
+      "selecionadoPorPadrao": false,
+      "versaoAnalisada": "1.5.4 (Corrigido)",
+      "observacao": "Executa em janela própria e visível. Se a central não for encontrada automaticamente, o script pede o IP da central; a janela aguarda uma tecla para fechar."
+    }
+  ],
+  "manutencao": [
+    {
+      "id": "dism",
+      "nome": "Reparar imagem do Windows (DISM)",
+      "executavel": "DISM.exe",
+      "argumentos": "/Online /Cleanup-Image /RestoreHealth",
+      "descricao": "Verifica e repara o repositório de componentes do Windows (WinSxS), que o SFC usa como fonte para restaurar arquivos. Por isso roda antes do SFC.",
+      "observacao": "Pode levar de 10 a 30 minutos e parecer parado em 20% ou 62% — é normal. Usa o Windows Update como fonte quando necessário.",
+      "codificacao": "auto",
+      "requerInternet": false,
+      "incluirNoExecutarTodos": true,
+      "padroesResultado": [
+        {
+          "regex": "0x800f081f|0x800f0906|0x800f0907",
+          "status": "err",
+          "mensagem": "Arquivos de origem não encontrados. Verifique a conexão com o Windows Update ou use uma mídia de instalação como fonte."
+        },
+        {
+          "regex": "restaura..o foi conclu.da com .xito|restore operation completed successfully",
+          "status": "ok",
+          "mensagem": "Imagem do Windows verificada e reparada com sucesso."
+        }
+      ],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Operação concluída com sucesso."
+        },
+        "87": {
+          "status": "err",
+          "mensagem": "Parâmetro inválido para esta versão do DISM."
+        },
+        "740": {
+          "status": "err",
+          "mensagem": "Privilégios de administrador necessários."
+        },
+        "3010": {
+          "status": "ok",
+          "mensagem": "Imagem reparada. É necessário reiniciar o computador para concluir.",
+          "reiniciar": true
+        }
+      }
+    },
+    {
+      "id": "sfc",
+      "nome": "Verificar arquivos do sistema (SFC)",
+      "executavel": "sfc.exe",
+      "argumentos": "/scannow",
+      "descricao": "Verifica a integridade de todos os arquivos protegidos do sistema e substitui versões corrompidas por cópias corretas.",
+      "observacao": "Leva de 5 a 20 minutos. Detalhes completos ficam em %windir%\\Logs\\CBS\\CBS.log.",
+      "codificacao": "unicode",
+      "requerInternet": false,
+      "incluirNoExecutarTodos": true,
+      "padroesResultado": [
+        {
+          "regex": "reparo do sistema pendente|system repair pending",
+          "status": "warn",
+          "mensagem": "Há um reparo do sistema pendente. Reinicie o computador e execute o SFC novamente.",
+          "reiniciar": true
+        },
+        {
+          "regex": "n.o encontrou nenhuma viola..o de integridade|did not find any integrity violations",
+          "status": "ok",
+          "mensagem": "Nenhuma violação de integridade encontrada."
+        },
+        {
+          "regex": "corrompidos, mas n.o p.de corrigir|unable to fix",
+          "status": "warn",
+          "mensagem": "Alguns arquivos corrompidos não puderam ser reparados. Execute o DISM, reinicie e repita o SFC. Detalhes em %windir%\\Logs\\CBS\\CBS.log."
+        },
+        {
+          "regex": "encontrou arquivos corrompidos e (os )?reparou|found corrupt files and successfully repaired",
+          "status": "ok",
+          "mensagem": "Arquivos corrompidos encontrados e reparados. Reinicie o computador.",
+          "reiniciar": true
+        },
+        {
+          "regex": "n.o p.de executar a opera..o|could not perform the requested operation|could not start the repair service",
+          "status": "err",
+          "mensagem": "O SFC não pôde executar a verificação. Reinicie o computador e tente novamente."
+        }
+      ],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Verificação concluída."
+        }
+      }
+    },
+    {
+      "id": "chkdsk",
+      "nome": "Verificar disco do sistema (CHKDSK)",
+      "executavel": "chkdsk.exe",
+      "argumentos": "{SystemDrive} /scan",
+      "descricao": "Verifica o sistema de arquivos da unidade do Windows com o volume online (sem reiniciar). Corrige o que for possível em tempo real e informa se é necessário um reparo offline.",
+      "observacao": "Se forem encontrados problemas que exigem reparo offline, use \"Agendar CHKDSK na reinicialização\".",
+      "codificacao": "auto",
+      "requerInternet": false,
+      "incluirNoExecutarTodos": true,
+      "padroesResultado": [],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Nenhum problema encontrado no disco."
+        },
+        "1": {
+          "status": "ok",
+          "mensagem": "Erros encontrados e corrigidos."
+        },
+        "2": {
+          "status": "ok",
+          "mensagem": "Verificação concluída (limpeza de disco realizada ou não necessária)."
+        },
+        "3": {
+          "status": "warn",
+          "mensagem": "Foram encontrados problemas que exigem reparo offline. Use \"Agendar CHKDSK na reinicialização\" e reinicie."
+        }
+      }
+    },
+    {
+      "id": "flushdns",
+      "nome": "Limpar cache DNS",
+      "executavel": "ipconfig.exe",
+      "argumentos": "/flushdns",
+      "descricao": "Limpa o cache de resolução de nomes (DNS) do Windows. Resolve falhas de acesso a sites e servidores após mudanças de rede.",
+      "observacao": "",
+      "codificacao": "auto",
+      "requerInternet": false,
+      "incluirNoExecutarTodos": true,
+      "padroesResultado": [
+        {
+          "regex": "liberado com .xito|Successfully flushed",
+          "status": "ok",
+          "mensagem": "Cache DNS limpo com sucesso."
+        }
+      ],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Cache DNS limpo."
+        }
+      }
+    },
+    {
+      "id": "winget",
+      "nome": "Atualizar programas (Winget)",
+      "executavel": "winget",
+      "argumentos": "upgrade --all --silent --accept-source-agreements --accept-package-agreements",
+      "descricao": "Atualiza todos os programas instalados que tenham nova versão disponível no repositório do Windows Package Manager.",
+      "observacao": "Requer internet e o Winget (Instalador de Aplicativo). A disponibilidade do Winget é verificada antes da execução.",
+      "codificacao": "auto",
+      "requerInternet": true,
+      "requerWinget": true,
+      "incluirNoExecutarTodos": true,
+      "padroesResultado": [
+        {
+          "regex": "Nenhuma atualiza..o dispon.vel|No available upgrade|Nenhum pacote instalado encontrado|No installed package found",
+          "status": "ok",
+          "mensagem": "Nenhuma atualização disponível — os programas já estão atualizados."
+        }
+      ],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Atualizações aplicadas com sucesso."
+        },
+        "-1978335189": {
+          "status": "ok",
+          "mensagem": "Nenhuma atualização aplicável."
+        },
+        "-1978335212": {
+          "status": "ok",
+          "mensagem": "Nenhum pacote para atualizar."
+        },
+        "-1978335230": {
+          "status": "err",
+          "mensagem": "Argumento inválido para esta versão do Winget."
+        }
+      },
+      "statusPadraoFalha": "warn",
+      "mensagemPadraoFalha": "Uma ou mais atualizações não foram concluídas. Veja os detalhes no registro."
+    },
+    {
+      "id": "chkdskboot",
+      "nome": "Agendar CHKDSK na reinicialização",
+      "executavel": "fsutil.exe",
+      "argumentos": "dirty set {SystemDrive}",
+      "descricao": "Marca a unidade do Windows para verificação completa (equivalente a chkdsk /f) na próxima inicialização. Use quando o CHKDSK online indicar problemas.",
+      "observacao": "Opcional: não faz parte de \"Executar todos\". A verificação ocorre ao reiniciar e pode demorar.",
+      "codificacao": "auto",
+      "requerInternet": false,
+      "incluirNoExecutarTodos": false,
+      "padroesResultado": [],
+      "codigos": {
+        "0": {
+          "status": "ok",
+          "mensagem": "Verificação agendada. Reinicie o computador para executá-la.",
+          "reiniciar": true
+        }
+      },
+      "confirmar": "O disco do sistema será marcado para verificação completa (equivalente a chkdsk /f) na próxima reinicialização.\n\nA verificação pode levar de minutos a horas e o computador ficará indisponível nesse período.\n\nDeseja agendar?"
+    }
+  ]
+}

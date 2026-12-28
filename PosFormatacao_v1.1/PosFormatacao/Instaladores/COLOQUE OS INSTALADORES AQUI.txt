@@ -1,0 +1,5 @@
+Copie para esta pasta os instaladores autorizados
+(ChromeSetup.exe, OfficeSetup.exe, winrar-x64-730br.exe,
+setup-lightshot.exe, driver_booster_setup.exe, Coletor-Geagro-1.5.4-Corrigido.cmd).
+
+Ou selecione outra pasta pelo botao "Selecionar pasta..." da ferramenta.
